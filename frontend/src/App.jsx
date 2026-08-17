@@ -73,23 +73,9 @@ function App() {
       <Route path="/" element={<StorefrontPage />} />
       <Route path="/store" element={<StorefrontPage />} />
 
-      {/* Public Auth Routes */}
-      <Route
-        path="/login"
-        element={
-          <PublicRoute>
-            <LoginPage />
-          </PublicRoute>
-        }
-      />
-      <Route
-        path="/register"
-        element={
-          <PublicRoute>
-            <RegisterPage />
-          </PublicRoute>
-        }
-      />
+      {/* Auth Routes */}
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
 
       {/* Protected Pantry Management Layout & Routes */}
       <Route

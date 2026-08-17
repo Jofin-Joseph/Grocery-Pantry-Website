@@ -13,11 +13,15 @@ import {
   Leaf
 } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
+import { useAuth } from '../../context/AuthContext';
+import { AccountDetailsModal } from '../common/AccountDetailsModal';
 import { CITIES_DELIVERY } from '../../data/groceryData';
 
 export const NaturesBasketHeader = ({ onSearchChange, searchTerm }) => {
   const { totalItemCount, setIsCartOpen, selectedLocation, setSelectedLocation } = useCart();
+  const { user, isAuthenticated } = useAuth();
   const [showLocationModal, setShowLocationModal] = useState(false);
+  const [showAccountModal, setShowAccountModal] = useState(false);
   const [localSearch, setLocalSearch] = useState(searchTerm || '');
   const navigate = useNavigate();
 
@@ -123,10 +127,15 @@ export const NaturesBasketHeader = ({ onSearchChange, searchTerm }) => {
             </Link>
 
             {/* User Account */}
-            <Link to="/dashboard" className="nb-action-btn" title="My Account & Dashboard">
+            <button
+              type="button"
+              className="nb-action-btn"
+              onClick={() => setShowAccountModal(true)}
+              title="My Account Details"
+            >
               <User size={18} />
-              <span>Account</span>
-            </Link>
+              <span>{isAuthenticated && user?.username ? user.username : 'Account'}</span>
+            </button>
 
             {/* Cart Trigger */}
             <button
@@ -142,6 +151,12 @@ export const NaturesBasketHeader = ({ onSearchChange, searchTerm }) => {
           </div>
         </div>
       </header>
+
+      {/* Account Details Modal */}
+      <AccountDetailsModal
+        isOpen={showAccountModal}
+        onClose={() => setShowAccountModal(false)}
+      />
 
       {/* Location Selector Modal */}
       {showLocationModal && (
